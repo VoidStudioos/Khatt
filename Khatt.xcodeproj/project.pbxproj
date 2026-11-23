@@ -1,0 +1,478 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1001 /* KhattApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2001 /* KhattApp.swift */; };
+		1002 /* AuthState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2002 /* AuthState.swift */; };
+		1003 /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2003 /* KeychainManager.swift */; };
+		1004 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2004 /* AuthManager.swift */; };
+		1005 /* TypographyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2005 /* TypographyManager.swift */; };
+		1006 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2006 /* AuthView.swift */; };
+		1007 /* AccountSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2007 /* AccountSettingsView.swift */; };
+		1008 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2008 /* Localizable.xcstrings */; };
+		1009 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2009 /* PrivacyInfo.xcprivacy */; };
+		1010 /* AuthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2010 /* AuthTests.swift */; };
+		1011 /* TypographyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2011 /* TypographyTests.swift */; };
+		1012 /* PerformanceMetricTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2012 /* PerformanceMetricTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4001;
+			remoteInfo = Khatt;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2001 /* KhattApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KhattApp.swift; sourceTree = "<group>"; };
+		2002 /* AuthState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthState.swift; sourceTree = "<group>"; };
+		2003 /* KeychainManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManager.swift; sourceTree = "<group>"; };
+		2004 /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
+		2005 /* TypographyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographyManager.swift; sourceTree = "<group>"; };
+		2006 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		2007 /* AccountSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSettingsView.swift; sourceTree = "<group>"; };
+		2008 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		2009 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2010 /* AuthTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthTests.swift; sourceTree = "<group>"; };
+		2011 /* TypographyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographyTests.swift; sourceTree = "<group>"; };
+		2012 /* PerformanceMetricTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceMetricTests.swift; sourceTree = "<group>"; };
+		2013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4001 /* Khatt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Khatt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4002 /* KhattTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KhattTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0002 /* Main Group */ = {
+			isa = PBXGroup;
+			children = (
+				6001 /* Khatt */,
+				6006 /* KhattTests */,
+				6007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6001 /* Khatt */ = {
+			isa = PBXGroup;
+			children = (
+				6002 /* App */,
+				6003 /* Core */,
+				6004 /* Features */,
+				6005 /* Resources */,
+			);
+			path = Khatt;
+			sourceTree = "<group>";
+		};
+		6002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2001 /* KhattApp.swift */,
+				7001 /* Configuration */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		7001 /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				2013 /* Info.plist */,
+				2009 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		6003 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				7002 /* Auth */,
+				7003 /* Typography */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		7002 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				2002 /* AuthState.swift */,
+				2003 /* KeychainManager.swift */,
+				2004 /* AuthManager.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		7003 /* Typography */ = {
+			isa = PBXGroup;
+			children = (
+				2005 /* TypographyManager.swift */,
+			);
+			path = Typography;
+			sourceTree = "<group>";
+		};
+		6004 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				7004 /* Auth */,
+				7005 /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		7004 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				2006 /* AuthView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		7005 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				2007 /* AccountSettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		6005 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2008 /* Localizable.xcstrings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		6006 /* KhattTests */ = {
+			isa = PBXGroup;
+			children = (
+				2010 /* AuthTests.swift */,
+				2011 /* TypographyTests.swift */,
+				2012 /* PerformanceMetricTests.swift */,
+			);
+			path = KhattTests;
+			sourceTree = "<group>";
+		};
+		6007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4001 /* Khatt.app */,
+				4002 /* KhattTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4001 /* Khatt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8001 /* Build configuration list for PBXNativeTarget "Khatt" */;
+			buildPhases = (
+				5001 /* Frameworks */,
+				9001 /* Resources */,
+				9002 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Khatt;
+			productName = Khatt;
+			productReference = 4001 /* Khatt.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4002 /* KhattTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8002 /* Build configuration list for PBXNativeTarget "KhattTests" */;
+			buildPhases = (
+				5002 /* Frameworks */,
+				9003 /* Resources */,
+				9004 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3002 /* PBXTargetDependency */,
+			);
+			name = KhattTests;
+			productName = KhattTests;
+			productReference = 4002 /* KhattTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					4002 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 4001;
+					};
+				};
+			};
+			buildConfigurationList = 8003 /* Build configuration list for PBXProject "Khatt" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				fa,
+			);
+			mainGroup = 0002 /* Main Group */;
+			productRefGroup = 6007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4001 /* Khatt */,
+				4002 /* KhattTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1008 /* Localizable.xcstrings in Resources */,
+				1009 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1001 /* KhattApp.swift in Sources */,
+				1002 /* AuthState.swift in Sources */,
+				1003 /* KeychainManager.swift in Sources */,
+				1004 /* AuthManager.swift in Sources */,
+				1005 /* TypographyManager.swift in Sources */,
+				1006 /* AuthView.swift in Sources */,
+				1007 /* AccountSettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1010 /* AuthTests.swift in Sources */,
+				1011 /* TypographyTests.swift in Sources */,
+				1012 /* PerformanceMetricTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4001 /* Khatt */;
+			targetProxy = 3001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		8101 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8102 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8103 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Khatt/App/Configuration/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.khatt.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8104 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Khatt/App/Configuration/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.khatt.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8105 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.khatt.appTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Khatt.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Khatt";
+			};
+			name = Debug;
+		};
+		8106 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.khatt.appTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Khatt.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Khatt";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8001 /* Build configuration list for PBXNativeTarget "Khatt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8103 /* Debug */,
+				8104 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8002 /* Build configuration list for PBXNativeTarget "KhattTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8105 /* Debug */,
+				8106 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8003 /* Build configuration list for PBXProject "Khatt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8101 /* Debug */,
+				8102 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 0001 /* Project object */;
+}
