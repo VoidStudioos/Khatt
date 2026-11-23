@@ -176,6 +176,13 @@ public struct LibraryView: View {
         }
         .navigationTitle(selectedFilter.title)
         .searchable(text: $searchText, prompt: "Search titles & notes")
+        .navigationDestination(item: $selectedDocument) { doc in
+            if doc.type == .page {
+                BlockEditorView(document: doc)
+            } else {
+                detailPlaceholder
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {
@@ -194,19 +201,23 @@ public struct LibraryView: View {
                 .ignoresSafeArea()
 
             if let doc = selectedDocument {
-                VStack(spacing: 14) {
-                    Image(systemName: doc.type.iconName)
-                        .font(.system(size: 64))
-                        .foregroundStyle(doc.type.systemColor)
+                if doc.type == .page {
+                    BlockEditorView(document: doc)
+                } else {
+                    VStack(spacing: 14) {
+                        Image(systemName: doc.type.iconName)
+                            .font(.system(size: 64))
+                            .foregroundStyle(doc.type.systemColor)
 
-                    Text(doc.title)
-                        .font(.title2.bold())
+                        Text(doc.title)
+                            .font(.title2.bold())
 
-                    Text("\(doc.type.localizedTitle) Editor will activate in Milestone 3, 4, 5")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        Text("\(doc.type.localizedTitle) Editor will activate in Milestone 4, 5")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(32)
                 }
-                .padding(32)
             } else {
                 VStack(spacing: 12) {
                     Image(systemName: "doc.text.magnifyingglass")

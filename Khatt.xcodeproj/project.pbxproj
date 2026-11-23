@@ -31,6 +31,23 @@
 		1022 /* LibraryModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2023 /* LibraryModelTests.swift */; };
 		1023 /* AssetStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2024 /* AssetStoreTests.swift */; };
 		1024 /* LibraryPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2025 /* LibraryPerformanceTests.swift */; };
+		1025 /* BlockType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2026 /* BlockType.swift */; };
+		1026 /* BlockTableData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2027 /* BlockTableData.swift */; };
+		1027 /* BlockItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2028 /* BlockItem.swift */; };
+		1028 /* BlockEditorState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2029 /* BlockEditorState.swift */; };
+		1029 /* SlashCommandMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2030 /* SlashCommandMenu.swift */; };
+		1030 /* TextBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2031 /* TextBlockView.swift */; };
+		1031 /* HeadingBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2032 /* HeadingBlockView.swift */; };
+		1032 /* TodoBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2033 /* TodoBlockView.swift */; };
+		1033 /* TableBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2034 /* TableBlockView.swift */; };
+		1034 /* CodeBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2035 /* CodeBlockView.swift */; };
+		1035 /* ImageBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2036 /* ImageBlockView.swift */; };
+		1036 /* ToggleBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2037 /* ToggleBlockView.swift */; };
+		1037 /* LinkBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2038 /* LinkBlockView.swift */; };
+		1038 /* BlockRowContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2039 /* BlockRowContainer.swift */; };
+		1039 /* BlockEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2040 /* BlockEditorView.swift */; };
+		1040 /* BlockEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2041 /* BlockEditorTests.swift */; };
+		1041 /* BlockEditorPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2042 /* BlockEditorPerformanceTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +86,23 @@
 		2023 /* LibraryModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryModelTests.swift; sourceTree = "<group>"; };
 		2024 /* AssetStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetStoreTests.swift; sourceTree = "<group>"; };
 		2025 /* LibraryPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryPerformanceTests.swift; sourceTree = "<group>"; };
+		2026 /* BlockType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockType.swift; sourceTree = "<group>"; };
+		2027 /* BlockTableData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockTableData.swift; sourceTree = "<group>"; };
+		2028 /* BlockItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockItem.swift; sourceTree = "<group>"; };
+		2029 /* BlockEditorState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockEditorState.swift; sourceTree = "<group>"; };
+		2030 /* SlashCommandMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlashCommandMenu.swift; sourceTree = "<group>"; };
+		2031 /* TextBlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextBlockView.swift; sourceTree = "<group>"; };
+		2032 /* HeadingBlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadingBlockView.swift; sourceTree = "<group>"; };
+		2033 /* TodoBlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoBlockView.swift; sourceTree = "<group>"; };
+		2034 /* TableBlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableBlockView.swift; sourceTree = "<group>"; };
+		2035 /* CodeBlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeBlockView.swift; sourceTree = "<group>"; };
+		2036 /* ImageBlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageBlockView.swift; sourceTree = "<group>"; };
+		2037 /* ToggleBlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleBlockView.swift; sourceTree = "<group>"; };
+		2038 /* LinkBlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkBlockView.swift; sourceTree = "<group>"; };
+		2039 /* BlockRowContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockRowContainer.swift; sourceTree = "<group>"; };
+		2040 /* BlockEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockEditorView.swift; sourceTree = "<group>"; };
+		2041 /* BlockEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockEditorTests.swift; sourceTree = "<group>"; };
+		2042 /* BlockEditorPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockEditorPerformanceTests.swift; sourceTree = "<group>"; };
 		4001 /* Khatt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Khatt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4002 /* KhattTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KhattTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -105,6 +139,7 @@
 			children = (
 				6002 /* App */,
 				6003 /* Core */,
+				6008 /* Engine */,
 				6004 /* Features */,
 				6005 /* Resources */,
 			);
@@ -177,12 +212,66 @@
 			path = AssetStore;
 			sourceTree = "<group>";
 		};
+		6008 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				7010 /* BlockEditor */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		7010 /* BlockEditor */ = {
+			isa = PBXGroup;
+			children = (
+				7011 /* Models */,
+				7012 /* Views */,
+			);
+			path = BlockEditor;
+			sourceTree = "<group>";
+		};
+		7011 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2026 /* BlockType.swift */,
+				2027 /* BlockTableData.swift */,
+				2028 /* BlockItem.swift */,
+				2029 /* BlockEditorState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		7012 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2030 /* SlashCommandMenu.swift */,
+				2039 /* BlockRowContainer.swift */,
+				7013 /* Blocks */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		7013 /* Blocks */ = {
+			isa = PBXGroup;
+			children = (
+				2031 /* TextBlockView.swift */,
+				2032 /* HeadingBlockView.swift */,
+				2033 /* TodoBlockView.swift */,
+				2034 /* TableBlockView.swift */,
+				2035 /* CodeBlockView.swift */,
+				2036 /* ImageBlockView.swift */,
+				2037 /* ToggleBlockView.swift */,
+				2038 /* LinkBlockView.swift */,
+			);
+			path = Blocks;
+			sourceTree = "<group>";
+		};
 		6004 /* Features */ = {
 			isa = PBXGroup;
 			children = (
 				7004 /* Auth */,
 				7005 /* Settings */,
 				7008 /* Library */,
+				7014 /* DocumentPage */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -222,6 +311,14 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
+		7014 /* DocumentPage */ = {
+			isa = PBXGroup;
+			children = (
+				2040 /* BlockEditorView.swift */,
+			);
+			path = DocumentPage;
+			sourceTree = "<group>";
+		};
 		6005 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -239,6 +336,8 @@
 				2023 /* LibraryModelTests.swift */,
 				2024 /* AssetStoreTests.swift */,
 				2025 /* LibraryPerformanceTests.swift */,
+				2041 /* BlockEditorTests.swift */,
+				2042 /* BlockEditorPerformanceTests.swift */,
 			);
 			path = KhattTests;
 			sourceTree = "<group>";
@@ -369,6 +468,21 @@
 				1019 /* CreateDocumentSheet.swift in Sources */,
 				1020 /* CreateFolderSheet.swift in Sources */,
 				1021 /* LibraryView.swift in Sources */,
+				1025 /* BlockType.swift in Sources */,
+				1026 /* BlockTableData.swift in Sources */,
+				1027 /* BlockItem.swift in Sources */,
+				1028 /* BlockEditorState.swift in Sources */,
+				1029 /* SlashCommandMenu.swift in Sources */,
+				1030 /* TextBlockView.swift in Sources */,
+				1031 /* HeadingBlockView.swift in Sources */,
+				1032 /* TodoBlockView.swift in Sources */,
+				1033 /* TableBlockView.swift in Sources */,
+				1034 /* CodeBlockView.swift in Sources */,
+				1035 /* ImageBlockView.swift in Sources */,
+				1036 /* ToggleBlockView.swift in Sources */,
+				1037 /* LinkBlockView.swift in Sources */,
+				1038 /* BlockRowContainer.swift in Sources */,
+				1039 /* BlockEditorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -382,6 +496,8 @@
 				1022 /* LibraryModelTests.swift in Sources */,
 				1023 /* AssetStoreTests.swift in Sources */,
 				1024 /* LibraryPerformanceTests.swift in Sources */,
+				1040 /* BlockEditorTests.swift in Sources */,
+				1041 /* BlockEditorPerformanceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
