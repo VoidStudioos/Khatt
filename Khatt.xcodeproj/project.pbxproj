@@ -19,6 +19,18 @@
 		1010 /* AuthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2010 /* AuthTests.swift */; };
 		1011 /* TypographyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2011 /* TypographyTests.swift */; };
 		1012 /* PerformanceMetricTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2012 /* PerformanceMetricTests.swift */; };
+		1013 /* DocumentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2014 /* DocumentType.swift */; };
+		1014 /* Folder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2015 /* Folder.swift */; };
+		1015 /* Document.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2016 /* Document.swift */; };
+		1016 /* DatabaseContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2017 /* DatabaseContainer.swift */; };
+		1017 /* AssetStoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2018 /* AssetStoreManager.swift */; };
+		1018 /* DocumentCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2019 /* DocumentCardView.swift */; };
+		1019 /* CreateDocumentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2020 /* CreateDocumentSheet.swift */; };
+		1020 /* CreateFolderSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2021 /* CreateFolderSheet.swift */; };
+		1021 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2022 /* LibraryView.swift */; };
+		1022 /* LibraryModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2023 /* LibraryModelTests.swift */; };
+		1023 /* AssetStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2024 /* AssetStoreTests.swift */; };
+		1024 /* LibraryPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2025 /* LibraryPerformanceTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,6 +57,18 @@
 		2011 /* TypographyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographyTests.swift; sourceTree = "<group>"; };
 		2012 /* PerformanceMetricTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceMetricTests.swift; sourceTree = "<group>"; };
 		2013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2014 /* DocumentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentType.swift; sourceTree = "<group>"; };
+		2015 /* Folder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folder.swift; sourceTree = "<group>"; };
+		2016 /* Document.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Document.swift; sourceTree = "<group>"; };
+		2017 /* DatabaseContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseContainer.swift; sourceTree = "<group>"; };
+		2018 /* AssetStoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetStoreManager.swift; sourceTree = "<group>"; };
+		2019 /* DocumentCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentCardView.swift; sourceTree = "<group>"; };
+		2020 /* CreateDocumentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateDocumentSheet.swift; sourceTree = "<group>"; };
+		2021 /* CreateFolderSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateFolderSheet.swift; sourceTree = "<group>"; };
+		2022 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		2023 /* LibraryModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryModelTests.swift; sourceTree = "<group>"; };
+		2024 /* AssetStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetStoreTests.swift; sourceTree = "<group>"; };
+		2025 /* LibraryPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryPerformanceTests.swift; sourceTree = "<group>"; };
 		4001 /* Khatt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Khatt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4002 /* KhattTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KhattTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -110,6 +134,8 @@
 			children = (
 				7002 /* Auth */,
 				7003 /* Typography */,
+				7006 /* Data */,
+				7007 /* AssetStore */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -132,11 +158,31 @@
 			path = Typography;
 			sourceTree = "<group>";
 		};
+		7006 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				2014 /* DocumentType.swift */,
+				2015 /* Folder.swift */,
+				2016 /* Document.swift */,
+				2017 /* DatabaseContainer.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		7007 /* AssetStore */ = {
+			isa = PBXGroup;
+			children = (
+				2018 /* AssetStoreManager.swift */,
+			);
+			path = AssetStore;
+			sourceTree = "<group>";
+		};
 		6004 /* Features */ = {
 			isa = PBXGroup;
 			children = (
 				7004 /* Auth */,
 				7005 /* Settings */,
+				7008 /* Library */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -157,6 +203,25 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		7008 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				2022 /* LibraryView.swift */,
+				7009 /* Components */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		7009 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				2019 /* DocumentCardView.swift */,
+				2020 /* CreateDocumentSheet.swift */,
+				2021 /* CreateFolderSheet.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		6005 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -171,6 +236,9 @@
 				2010 /* AuthTests.swift */,
 				2011 /* TypographyTests.swift */,
 				2012 /* PerformanceMetricTests.swift */,
+				2023 /* LibraryModelTests.swift */,
+				2024 /* AssetStoreTests.swift */,
+				2025 /* LibraryPerformanceTests.swift */,
 			);
 			path = KhattTests;
 			sourceTree = "<group>";
@@ -292,6 +360,15 @@
 				1005 /* TypographyManager.swift in Sources */,
 				1006 /* AuthView.swift in Sources */,
 				1007 /* AccountSettingsView.swift in Sources */,
+				1013 /* DocumentType.swift in Sources */,
+				1014 /* Folder.swift in Sources */,
+				1015 /* Document.swift in Sources */,
+				1016 /* DatabaseContainer.swift in Sources */,
+				1017 /* AssetStoreManager.swift in Sources */,
+				1018 /* DocumentCardView.swift in Sources */,
+				1019 /* CreateDocumentSheet.swift in Sources */,
+				1020 /* CreateFolderSheet.swift in Sources */,
+				1021 /* LibraryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -302,6 +379,9 @@
 				1010 /* AuthTests.swift in Sources */,
 				1011 /* TypographyTests.swift in Sources */,
 				1012 /* PerformanceMetricTests.swift in Sources */,
+				1022 /* LibraryModelTests.swift in Sources */,
+				1023 /* AssetStoreTests.swift in Sources */,
+				1024 /* LibraryPerformanceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

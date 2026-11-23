@@ -126,7 +126,7 @@ public struct AccountSettingsView: View {
             ) {
                 Button("Delete Account & Erase All", role: .destructive) {
                     authManager.deleteAccount {
-                        // Hook for data wipe in Milestone 2
+                        NotificationCenter.default.post(name: NSNotification.Name("KhattPurgeAllUserData"), object: nil)
                     }
                 }
                 Button("Cancel", role: .cancel) {}

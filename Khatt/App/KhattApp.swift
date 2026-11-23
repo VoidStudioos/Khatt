@@ -1,14 +1,19 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct KhattApp: App {
     @State private var authManager = AuthManager.shared
     @State private var typography = TypographyManager.shared
 
+    // Initialize SwiftData container using SQLite store with schema [Folder, Document]
+    let modelContainer: ModelContainer
+
     init() {
         // Cold launch execution strictly under 1s:
-        // Read credentials immediately from local storage without blocking network calls.
+        // Initialize local credential cache
         AuthManager.shared.initialize()
+        self.modelContainer = DatabaseContainer.create()
     }
 
     var body: some Scene {
@@ -16,25 +21,25 @@ struct KhattApp: App {
             ContentView()
                 .environment(authManager)
                 .environment(typography)
+                .modelContainer(modelContainer)
                 .task {
-                    // Deferred non-blocking post-first-frame initialization
-                    // (CloudKit handshake, cache pruning, indexer validation)
+                    // Deferred non-blocking background initialization
+                    // Runs after the first UI frame has painted
                 }
         }
     }
 }
 
-/// Root container dynamically switching between Onboarding/Auth and Workspace.
+/// Root container dynamically switching between Onboarding/Auth and the Unified Library.
 struct ContentView: View {
     @Environment(AuthManager.self) private var authManager
     @Environment(TypographyManager.self) private var typography
-    @State private var showSettings = false
+    @Environment(\.modelContext) private var modelContext
 
     var body: some View {
         Group {
             switch authManager.state {
             case .loading:
-                // Lightweight skeleton prevents white flash on cold launch
                 ZStack {
                     Color(uiColor: .systemGroupedBackground)
                         .ignoresSafeArea()
@@ -45,45 +50,29 @@ struct ContentView: View {
                 AuthView()
 
             case .authenticated, .guest:
-                // Primary workspace placeholder (To be replaced by Unified Library in Milestone 2)
-                NavigationStack {
-                    ZStack {
-                        Color(uiColor: .systemGroupedBackground)
-                            .ignoresSafeArea()
-
-                        VStack(spacing: 20) {
-                            Image(systemName: "folder.badge.gearshape")
-                                .font(.system(size: 56, weight: .light))
-                                .foregroundStyle(Color.accentColor)
-
-                            Text("Khatt Library")
-                                .font(typography.dynamicFont(for: .title, weight: .bold))
-
-                            Text("Status: \(authManager.state.displayTitle)")
-                                .font(typography.dynamicFont(for: .subheadline))
-                                .foregroundStyle(.secondary)
-
-                            Text("Milestone 1 Complete: Auth & Compliance Ready")
-                                .font(typography.dynamicFont(for: .caption))
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    .navigationTitle("Khatt (خط)")
-                    .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button {
-                                showSettings = true
-                            } label: {
-                                Image(systemName: "gearshape")
-                            }
-                        }
-                    }
-                    .sheet(isPresented: $showSettings) {
-                        AccountSettingsView()
-                    }
-                }
-            }
+                LibraryView()
+        }
         }
         .animation(.easeInOut(duration: 0.25), value: authManager.state)
+        .onAppear {
+            // Setup account purge callback for Guideline 5.1.1(v)
+            setupDataPurgeHandler()
+        }
+    }
+
+    private func setupDataPurgeHandler() {
+        // When user initiates Delete Account, purge all SwiftData records and disk assets
+        NotificationCenter.default.addObserver(
+            forName: NSNotification.Name("KhattPurgeAllUserData"),
+            object: nil,
+            queue: .main
+        ) { _ in
+            Task {
+                try? modelContext.delete(model: Document.self)
+                try? modelContext.delete(model: Folder.self)
+                try? modelContext.save()
+                await AssetStoreManager.shared.purgeAllAssets()
+            }
+        }
     }
 }
