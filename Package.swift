@@ -20,6 +20,7 @@ let package = Package(
             name: "KhattCore",
             path: "Khatt",
             exclude: [
+                "App/KhattApp.swift",
                 "App/Configuration/Info.plist",
                 "App/Configuration/PrivacyInfo.xcprivacy"
             ],

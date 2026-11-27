@@ -48,6 +48,18 @@
 		1039 /* BlockEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2040 /* BlockEditorView.swift */; };
 		1040 /* BlockEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2041 /* BlockEditorTests.swift */; };
 		1041 /* BlockEditorPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2042 /* BlockEditorPerformanceTests.swift */; };
+		1042 /* KhattTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2043 /* KhattTheme.swift */; };
+		1043 /* PaperTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2044 /* PaperTemplate.swift */; };
+		1044 /* NotebookPageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2045 /* NotebookPageModel.swift */; };
+		1045 /* NotebookDocumentState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2046 /* NotebookDocumentState.swift */; };
+		1046 /* HandwritingRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2047 /* HandwritingRecognizer.swift */; };
+		1047 /* PaperBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2048 /* PaperBackgroundView.swift */; };
+		1048 /* PencilCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2049 /* PencilCanvasView.swift */; };
+		1049 /* NotebookToolPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2050 /* NotebookToolPalette.swift */; };
+		1050 /* PDFNotebookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2051 /* PDFNotebookView.swift */; };
+		1051 /* NotebookEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2052 /* NotebookEditorView.swift */; };
+		1052 /* NotebookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2053 /* NotebookTests.swift */; };
+		1053 /* HandwritingPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2054 /* HandwritingPerformanceTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -103,6 +115,18 @@
 		2040 /* BlockEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockEditorView.swift; sourceTree = "<group>"; };
 		2041 /* BlockEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockEditorTests.swift; sourceTree = "<group>"; };
 		2042 /* BlockEditorPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockEditorPerformanceTests.swift; sourceTree = "<group>"; };
+		2043 /* KhattTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KhattTheme.swift; sourceTree = "<group>"; };
+		2044 /* PaperTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperTemplate.swift; sourceTree = "<group>"; };
+		2045 /* NotebookPageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookPageModel.swift; sourceTree = "<group>"; };
+		2046 /* NotebookDocumentState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookDocumentState.swift; sourceTree = "<group>"; };
+		2047 /* HandwritingRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandwritingRecognizer.swift; sourceTree = "<group>"; };
+		2048 /* PaperBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperBackgroundView.swift; sourceTree = "<group>"; };
+		2049 /* PencilCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilCanvasView.swift; sourceTree = "<group>"; };
+		2050 /* NotebookToolPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookToolPalette.swift; sourceTree = "<group>"; };
+		2051 /* PDFNotebookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFNotebookView.swift; sourceTree = "<group>"; };
+		2052 /* NotebookEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookEditorView.swift; sourceTree = "<group>"; };
+		2053 /* NotebookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookTests.swift; sourceTree = "<group>"; };
+		2054 /* HandwritingPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandwritingPerformanceTests.swift; sourceTree = "<group>"; };
 		4001 /* Khatt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Khatt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4002 /* KhattTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KhattTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -171,6 +195,7 @@
 				7003 /* Typography */,
 				7006 /* Data */,
 				7007 /* AssetStore */,
+				7015 /* Theme */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -212,10 +237,19 @@
 			path = AssetStore;
 			sourceTree = "<group>";
 		};
+		7015 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				2043 /* KhattTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
 		6008 /* Engine */ = {
 			isa = PBXGroup;
 			children = (
 				7010 /* BlockEditor */,
+				7016 /* NotebookEngine */,
 			);
 			path = Engine;
 			sourceTree = "<group>";
@@ -265,6 +299,45 @@
 			path = Blocks;
 			sourceTree = "<group>";
 		};
+		7016 /* NotebookEngine */ = {
+			isa = PBXGroup;
+			children = (
+				7017 /* Models */,
+				7018 /* Services */,
+				7019 /* Views */,
+			);
+			path = NotebookEngine;
+			sourceTree = "<group>";
+		};
+		7017 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2044 /* PaperTemplate.swift */,
+				2045 /* NotebookPageModel.swift */,
+				2046 /* NotebookDocumentState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		7018 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				2047 /* HandwritingRecognizer.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		7019 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2048 /* PaperBackgroundView.swift */,
+				2049 /* PencilCanvasView.swift */,
+				2050 /* NotebookToolPalette.swift */,
+				2051 /* PDFNotebookView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		6004 /* Features */ = {
 			isa = PBXGroup;
 			children = (
@@ -272,6 +345,7 @@
 				7005 /* Settings */,
 				7008 /* Library */,
 				7014 /* DocumentPage */,
+				7020 /* DocumentNotebook */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -319,6 +393,14 @@
 			path = DocumentPage;
 			sourceTree = "<group>";
 		};
+		7020 /* DocumentNotebook */ = {
+			isa = PBXGroup;
+			children = (
+				2052 /* NotebookEditorView.swift */,
+			);
+			path = DocumentNotebook;
+			sourceTree = "<group>";
+		};
 		6005 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -338,6 +420,8 @@
 				2025 /* LibraryPerformanceTests.swift */,
 				2041 /* BlockEditorTests.swift */,
 				2042 /* BlockEditorPerformanceTests.swift */,
+				2053 /* NotebookTests.swift */,
+				2054 /* HandwritingPerformanceTests.swift */,
 			);
 			path = KhattTests;
 			sourceTree = "<group>";
@@ -483,6 +567,16 @@
 				1037 /* LinkBlockView.swift in Sources */,
 				1038 /* BlockRowContainer.swift in Sources */,
 				1039 /* BlockEditorView.swift in Sources */,
+				1042 /* KhattTheme.swift in Sources */,
+				1043 /* PaperTemplate.swift in Sources */,
+				1044 /* NotebookPageModel.swift in Sources */,
+				1045 /* NotebookDocumentState.swift in Sources */,
+				1046 /* HandwritingRecognizer.swift in Sources */,
+				1047 /* PaperBackgroundView.swift in Sources */,
+				1048 /* PencilCanvasView.swift in Sources */,
+				1049 /* NotebookToolPalette.swift in Sources */,
+				1050 /* PDFNotebookView.swift in Sources */,
+				1051 /* NotebookEditorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -498,6 +592,8 @@
 				1024 /* LibraryPerformanceTests.swift in Sources */,
 				1040 /* BlockEditorTests.swift in Sources */,
 				1041 /* BlockEditorPerformanceTests.swift in Sources */,
+				1052 /* NotebookTests.swift in Sources */,
+				1053 /* HandwritingPerformanceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

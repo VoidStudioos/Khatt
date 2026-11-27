@@ -4,12 +4,14 @@ import SwiftData
 public struct BlockEditorView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.undoManager) private var undoManager
 
     @Bindable var document: Document
     @State private var editorState: BlockEditorState
 
     @State private var isShowingShareSheet = false
     @State private var exportedText = ""
+    @State private var saveDebounceTask: Task<Void, Never>? = nil
 
     public init(document: Document) {
         self.document = document
@@ -100,6 +102,19 @@ public struct BlockEditorView: View {
             ShareSheet(activityItems: [exportedText])
         }
         .onChange(of: editorState.blocks) { _, _ in
+            // 500ms Debounced save prevents main-thread JSON serialization hitches on keystrokes
+            saveDebounceTask?.cancel()
+            saveDebounceTask = Task {
+                try? await Task.sleep(nanoseconds: 500_000_000)
+                guard !Task.isCancelled else { return }
+                await MainActor.run {
+                    saveDocument()
+                }
+            }
+        }
+        .onDisappear {
+            // Guarantee immediate disk persistence on view exit
+            saveDebounceTask?.cancel()
             saveDocument()
         }
     }
@@ -136,23 +151,25 @@ public struct BlockEditorView: View {
                     .foregroundStyle(.secondary)
 
                 Button {
-                    // Undo action hook
+                    undoManager?.undo()
                 } label: {
                     Text("Undo")
                         .font(.system(size: 14))
-                        .foregroundStyle(Color.primary)
+                        .foregroundStyle(undoManager?.canUndo == true ? Color.primary : Color.secondary.opacity(0.5))
                 }
+                .disabled(undoManager?.canUndo != true)
 
                 Text("·")
                     .foregroundStyle(.secondary)
 
                 Button {
-                    // Redo action hook
+                    undoManager?.redo()
                 } label: {
                     Text("Redo")
                         .font(.system(size: 14))
-                        .foregroundStyle(Color.primary)
+                        .foregroundStyle(undoManager?.canRedo == true ? Color.primary : Color.secondary.opacity(0.5))
                 }
+                .disabled(undoManager?.canRedo != true)
 
                 Menu {
                     Button {
@@ -185,7 +202,7 @@ public struct BlockEditorView: View {
     private var floatingCapsuleToolbar: some View {
         HStack(spacing: 24) {
             Button {
-                // Bold formatting toggle
+                editorState.toggleBoldOnActiveBlock()
             } label: {
                 Text("B")
                     .font(.system(size: 16, weight: .bold))

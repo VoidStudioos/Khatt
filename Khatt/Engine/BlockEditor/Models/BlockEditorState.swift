@@ -71,6 +71,18 @@ public final class BlockEditorState {
         blocks[index].isCollapsed.toggle()
     }
 
+    public func toggleBoldOnActiveBlock() {
+        let targetID = focusedBlockID ?? blocks.last?.id
+        guard let targetID, let index = blocks.firstIndex(where: { $0.id == targetID }) else { return }
+        let current = blocks[index].content
+        if current.hasPrefix("**") && current.hasSuffix("**") && current.count >= 4 {
+            let trimmed = String(current.dropFirst(2).dropLast(2))
+            blocks[index].content = trimmed
+        } else {
+            blocks[index].content = "**\(current)**"
+        }
+    }
+
     public func deleteBlock(id: UUID) {
         // Prevent deleting the very last block
         guard blocks.count > 1 else {

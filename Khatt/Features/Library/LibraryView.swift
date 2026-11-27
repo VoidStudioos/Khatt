@@ -177,9 +177,12 @@ public struct LibraryView: View {
         .navigationTitle(selectedFilter.title)
         .searchable(text: $searchText, prompt: "Search titles & notes")
         .navigationDestination(item: $selectedDocument) { doc in
-            if doc.type == .page {
+            switch doc.type {
+            case .page:
                 BlockEditorView(document: doc)
-            } else {
+            case .notebook:
+                NotebookEditorView(document: doc)
+            case .board:
                 detailPlaceholder
             }
         }
@@ -201,9 +204,12 @@ public struct LibraryView: View {
                 .ignoresSafeArea()
 
             if let doc = selectedDocument {
-                if doc.type == .page {
+                switch doc.type {
+                case .page:
                     BlockEditorView(document: doc)
-                } else {
+                case .notebook:
+                    NotebookEditorView(document: doc)
+                case .board:
                     VStack(spacing: 14) {
                         Image(systemName: doc.type.iconName)
                             .font(.system(size: 64))
@@ -212,7 +218,7 @@ public struct LibraryView: View {
                         Text(doc.title)
                             .font(.title2.bold())
 
-                        Text("\(doc.type.localizedTitle) Editor will activate in Milestone 4, 5")
+                        Text("\(doc.type.localizedTitle) Editor will activate in Milestone 5")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
