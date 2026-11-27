@@ -9,7 +9,7 @@ on:
 jobs:
   build-and-test:
     name: Build & Test on macOS Runner
-    runs-on: macos-14
+    runs-on: macos-latest
 
     steps:
       - name: Checkout Code
