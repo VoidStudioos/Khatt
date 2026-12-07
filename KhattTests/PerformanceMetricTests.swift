@@ -1,5 +1,7 @@
 import XCTest
+@testable import Khatt
 
+@MainActor
 final class PerformanceMetricTests: XCTestCase {
     func testColdLaunchTimeBudget() {
         // Enforces non-blocking main-thread boot

@@ -1,12 +1,18 @@
 import Foundation
-import PencilKit
-import Vision
+@preconcurrency import PencilKit
+@preconcurrency import Vision
 
 /// Background actor performing non-blocking on-device handwriting OCR recognition via Apple Vision framework.
 public actor HandwritingRecognizer {
     public static let shared = HandwritingRecognizer()
 
     public init() {}
+
+    /// Extracts handwriting text from serialized PencilKit drawing data.
+    public func recognizeText(fromDrawingData data: Data) async -> String {
+        guard let drawing = try? PKDrawing(data: data) else { return "" }
+        return await recognizeText(from: drawing, in: drawing.bounds)
+    }
 
     /// Extracts handwriting text from a PencilKit drawing.
     public func recognizeText(from drawing: PKDrawing, in bounds: CGRect) async -> String {

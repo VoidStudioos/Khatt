@@ -3,13 +3,14 @@ import XCTest
 
 @MainActor
 final class AuthTests: XCTestCase {
+    var suiteName: String!
     var userDefaults: UserDefaults!
     var keychain: KeychainManager!
     var authManager: AuthManager!
 
     override func setUp() async throws {
         try await super.setUp()
-        let suiteName = "com.khatt.tests.\(UUID().uuidString)"
+        suiteName = "com.khatt.tests.\(UUID().uuidString)"
         userDefaults = UserDefaults(suiteName: suiteName)!
         keychain = KeychainManager(service: "com.khatt.tests.keychain.\(UUID().uuidString)")
         authManager = AuthManager(keychain: keychain, userDefaults: userDefaults)
@@ -17,7 +18,7 @@ final class AuthTests: XCTestCase {
 
     override func tearDown() async throws {
         keychain.clearAll()
-        userDefaults.removePersistentDomain(forName: userDefaults.description)
+        userDefaults.removePersistentDomain(forName: suiteName)
         try await super.tearDown()
     }
 

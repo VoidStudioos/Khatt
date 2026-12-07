@@ -114,6 +114,7 @@ public final class TypographyManager {
 
 // MARK: - SwiftUI View Helpers
 public extension View {
+    @MainActor
     func khattFont(_ style: Font.TextStyle, weight: Font.Weight = .regular) -> some View {
         self.font(TypographyManager.shared.dynamicFont(for: style, weight: weight))
     }

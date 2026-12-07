@@ -50,20 +50,16 @@ public struct PencilCanvasView: UIViewRepresentable {
         canvasView.drawingPolicy = .anyInput // Supports Apple Pencil and Finger
         canvasView.delegate = context.coordinator
 
-        // Load drawing asynchronously from AssetStoreManager
-        Task { @MainActor in
-            if let data = await AssetStoreManager.shared.loadAsset(id: strokeAssetID),
-               let drawing = try? PKDrawing(data: data) {
-                canvasView.drawing = drawing
-            }
-        }
-
+        context.coordinator.loadDrawing(into: canvasView, assetID: strokeAssetID)
         updateTool(for: canvasView)
         return canvasView
     }
 
     public func updateUIView(_ uiView: PKCanvasView, context: Context) {
         context.coordinator.parent = self
+        if context.coordinator.loadedAssetID != strokeAssetID {
+            context.coordinator.loadDrawing(into: uiView, assetID: strokeAssetID)
+        }
         updateTool(for: uiView)
     }
 
@@ -87,24 +83,42 @@ public struct PencilCanvasView: UIViewRepresentable {
         }
     }
 
+    @MainActor
     public final class Coordinator: NSObject, PKCanvasViewDelegate {
         var parent: PencilCanvasView
+        var loadedAssetID: String?
         private var saveTask: Task<Void, Never>?
+        private var loadTask: Task<Void, Never>?
 
         init(_ parent: PencilCanvasView) {
             self.parent = parent
         }
 
+        func loadDrawing(into canvasView: PKCanvasView, assetID: String) {
+            loadedAssetID = assetID
+            loadTask?.cancel()
+            canvasView.drawing = PKDrawing()
+            loadTask = Task { @MainActor in
+                if let data = await AssetStoreManager.shared.loadAsset(id: assetID),
+                   !Task.isCancelled,
+                   let drawing = try? PKDrawing(data: data) {
+                    canvasView.drawing = drawing
+                }
+            }
+        }
+
         public func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
             let drawing = canvasView.drawing
+            let assetID = parent.strokeAssetID
+            let drawingData = drawing.dataRepresentation()
             parent.onDrawingChanged(drawing)
 
             // Debounced background disk persistence
             saveTask?.cancel()
-            saveTask = Task {
+            saveTask = Task.detached(priority: .utility) {
                 try? await Task.sleep(nanoseconds: 500_000_000)
-                let data = drawing.dataRepresentation()
-                _ = try? await AssetStoreManager.shared.saveAsset(id: self.parent.strokeAssetID, data: data)
+                guard !Task.isCancelled else { return }
+                _ = try? await AssetStoreManager.shared.saveAsset(id: assetID, data: drawingData)
             }
         }
     }

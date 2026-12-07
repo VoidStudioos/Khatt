@@ -49,12 +49,23 @@ public struct LibraryView: View {
     public init() {}
 
     public var body: some View {
-        NavigationSplitView {
-            sidebarContent
-        } content: {
-            documentListContent
-        } detail: {
-            detailPlaceholder
+        Group {
+            if horizontalSizeClass == .compact {
+                NavigationStack {
+                    documentListContent
+                        .navigationDestination(item: $selectedDocument) { doc in
+                            documentDestinationView(for: doc)
+                        }
+                }
+            } else {
+                NavigationSplitView {
+                    sidebarContent
+                } content: {
+                    documentListContent
+                } detail: {
+                    detailPlaceholder
+                }
+            }
         }
         .sheet(isPresented: $isShowingCreateDocSheet) {
             CreateDocumentSheet(preselectedFolder: currentFolderFilter)
@@ -176,17 +187,51 @@ public struct LibraryView: View {
         }
         .navigationTitle(selectedFilter.title)
         .searchable(text: $searchText, prompt: "Search titles & notes")
-        .navigationDestination(item: $selectedDocument) { doc in
-            switch doc.type {
-            case .page:
-                BlockEditorView(document: doc)
-            case .notebook:
-                NotebookEditorView(document: doc)
-            case .board:
-                detailPlaceholder
-            }
-        }
         .toolbar {
+            if horizontalSizeClass == .compact {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        Button {
+                            selectedFilter = .all
+                        } label: {
+                            Label("All Documents", systemImage: "tray.full.fill")
+                        }
+                        Button {
+                            selectedFilter = .recents
+                        } label: {
+                            Label("Recents", systemImage: "clock.fill")
+                        }
+                        Button {
+                            selectedFilter = .favorites
+                        } label: {
+                            Label("Favorites", systemImage: "star.fill")
+                        }
+                        if !rootFolders.isEmpty {
+                            Divider()
+                            ForEach(rootFolders) { folder in
+                                Button {
+                                    selectedFilter = .folder(folder)
+                                } label: {
+                                    Label(folder.name, systemImage: folder.icon)
+                                }
+                            }
+                        }
+                        Divider()
+                        Button {
+                            isShowingCreateFolderSheet = true
+                        } label: {
+                            Label("New Folder", systemImage: "folder.badge.plus")
+                        }
+                        Button {
+                            isShowingSettings = true
+                        } label: {
+                            Label("Settings", systemImage: "gearshape")
+                        }
+                    } label: {
+                        Image(systemName: "line.3.horizontal.decrease.circle")
+                    }
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button {
                     isShowingCreateDocSheet = true
@@ -197,6 +242,30 @@ public struct LibraryView: View {
         }
     }
 
+    @ViewBuilder
+    private func documentDestinationView(for doc: Document) -> some View {
+        switch doc.type {
+        case .page:
+            BlockEditorView(document: doc)
+        case .notebook:
+            NotebookEditorView(document: doc)
+        case .board:
+            VStack(spacing: 14) {
+                Image(systemName: doc.type.iconName)
+                    .font(.system(size: 64))
+                    .foregroundStyle(doc.type.systemColor)
+
+                Text(doc.title)
+                    .font(.title2.bold())
+
+                Text("\(doc.type.localizedTitle) Editor will activate in Milestone 5")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(32)
+        }
+    }
+
     // MARK: - Detail Placeholder
     private var detailPlaceholder: some View {
         ZStack {
@@ -204,26 +273,7 @@ public struct LibraryView: View {
                 .ignoresSafeArea()
 
             if let doc = selectedDocument {
-                switch doc.type {
-                case .page:
-                    BlockEditorView(document: doc)
-                case .notebook:
-                    NotebookEditorView(document: doc)
-                case .board:
-                    VStack(spacing: 14) {
-                        Image(systemName: doc.type.iconName)
-                            .font(.system(size: 64))
-                            .foregroundStyle(doc.type.systemColor)
-
-                        Text(doc.title)
-                            .font(.title2.bold())
-
-                        Text("\(doc.type.localizedTitle) Editor will activate in Milestone 5")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(32)
-                }
+                documentDestinationView(for: doc)
             } else {
                 VStack(spacing: 12) {
                     Image(systemName: "doc.text.magnifyingglass")

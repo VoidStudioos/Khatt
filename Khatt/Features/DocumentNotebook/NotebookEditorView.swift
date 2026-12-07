@@ -1,7 +1,8 @@
 import SwiftUI
 import SwiftData
-import PencilKit
+@preconcurrency import PencilKit
 import PDFKit
+import UniformTypeIdentifiers
 
 public struct NotebookEditorView: View {
     @Environment(\.modelContext) private var modelContext
@@ -18,6 +19,7 @@ public struct NotebookEditorView: View {
     @State private var isImportingPDF = false
     @State private var isExportingPDF = false
     @State private var exportedPDFURL: URL?
+    @State private var ocrDebounceTask: Task<Void, Never>? = nil
 
     public init(document: Document) {
         self.document = document
@@ -259,6 +261,7 @@ public struct NotebookEditorView: View {
                     handleDrawingStrokeUpdate(drawing: drawing, for: currentPage)
                 }
             )
+            .id(currentPage.id)
         }
     }
 
@@ -266,15 +269,17 @@ public struct NotebookEditorView: View {
     private func handleDrawingStrokeUpdate(drawing: PKDrawing, for page: NotebookPageModel) {
         saveState()
 
-        // Asynchronous Vision OCR in background actor
-        Task.detached(priority: .utility) {
-            let recognized = await HandwritingRecognizer.shared.recognizeText(
-                from: drawing,
-                in: drawing.bounds
-            )
-            if !recognized.isEmpty {
+        // Debounced asynchronous Vision OCR in background actor
+        let pageID = page.id
+        let drawingData = drawing.dataRepresentation()
+        ocrDebounceTask?.cancel()
+        ocrDebounceTask = Task.detached(priority: .utility) {
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            guard !Task.isCancelled else { return }
+            let recognized = await HandwritingRecognizer.shared.recognizeText(fromDrawingData: drawingData)
+            if !recognized.isEmpty, !Task.isCancelled {
                 await MainActor.run {
-                    if let idx = notebookState.pages.firstIndex(where: { $0.id == page.id }) {
+                    if let idx = notebookState.pages.firstIndex(where: { $0.id == pageID }) {
                         notebookState.pages[idx].ocrText = recognized
                         saveState()
                     }
@@ -291,13 +296,14 @@ public struct NotebookEditorView: View {
         guard let data = try? Data(contentsOf: url),
               let pdfDoc = PDFDocument(data: data) else { return }
 
+        let pageCount = pdfDoc.pageCount
         let assetID = UUID().uuidString
         Task {
             _ = try? await AssetStoreManager.shared.saveAsset(id: assetID, data: data)
             await MainActor.run {
                 notebookState.isPDFBacked = true
                 notebookState.pdfAssetID = assetID
-                notebookState.pages = (0..<pdfDoc.pageCount).map { index in
+                notebookState.pages = (0..<pageCount).map { index in
                     NotebookPageModel(
                         pageIndex: index,
                         template: .blank,

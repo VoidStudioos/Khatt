@@ -127,8 +127,8 @@
 		2052 /* NotebookEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookEditorView.swift; sourceTree = "<group>"; };
 		2053 /* NotebookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookTests.swift; sourceTree = "<group>"; };
 		2054 /* HandwritingPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandwritingPerformanceTests.swift; sourceTree = "<group>"; };
-		4001 /* Khatt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Khatt.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		4002 /* KhattTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KhattTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2098 /* KhattTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KhattTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2099 /* Khatt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Khatt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -429,8 +429,8 @@
 		6007 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				4001 /* Khatt.app */,
-				4002 /* KhattTests.xctest */,
+				2099 /* Khatt.app */,
+				2098 /* KhattTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -452,7 +452,7 @@
 			);
 			name = Khatt;
 			productName = Khatt;
-			productReference = 4001 /* Khatt.app */;
+			productReference = 2099 /* Khatt.app */;
 			productType = "com.apple.product-type.application";
 		};
 		4002 /* KhattTests */ = {
@@ -470,7 +470,7 @@
 			);
 			name = KhattTests;
 			productName = KhattTests;
-			productReference = 4002 /* KhattTests.xctest */;
+			productReference = 2098 /* KhattTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */

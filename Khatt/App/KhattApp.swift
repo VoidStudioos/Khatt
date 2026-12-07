@@ -12,7 +12,9 @@ struct KhattApp: App {
     init() {
         // Cold launch execution strictly under 1s:
         // Initialize local credential cache
-        AuthManager.shared.initialize()
+        MainActor.assumeIsolated {
+            AuthManager.shared.initialize()
+        }
         self.modelContainer = DatabaseContainer.create()
     }
 
@@ -54,20 +56,8 @@ struct ContentView: View {
         }
         }
         .animation(.easeInOut(duration: 0.25), value: authManager.state)
-        .onAppear {
-            // Setup account purge callback for Guideline 5.1.1(v)
-            setupDataPurgeHandler()
-        }
-    }
-
-    private func setupDataPurgeHandler() {
-        // When user initiates Delete Account, purge all SwiftData records and disk assets
-        NotificationCenter.default.addObserver(
-            forName: NSNotification.Name("KhattPurgeAllUserData"),
-            object: nil,
-            queue: .main
-        ) { _ in
-            Task {
+        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("KhattPurgeAllUserData"))) { _ in
+            Task { @MainActor in
                 try? modelContext.delete(model: Document.self)
                 try? modelContext.delete(model: Folder.self)
                 try? modelContext.save()

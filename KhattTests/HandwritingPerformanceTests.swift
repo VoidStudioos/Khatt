@@ -1,5 +1,5 @@
 import XCTest
-import PencilKit
+@preconcurrency import PencilKit
 @testable import Khatt
 
 final class HandwritingPerformanceTests: XCTestCase {
