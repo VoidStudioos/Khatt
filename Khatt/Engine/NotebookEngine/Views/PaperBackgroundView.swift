@@ -10,8 +10,7 @@ public struct PaperBackgroundView: View {
 
     public var body: some View {
         Canvas { context, size in
-            let lineColor = Color.khattDivider
-            let resolvedLineColor = context.resolve(lineColor)
+            let lineShading = GraphicsContext.Shading.color(Color.khattDivider)
 
             switch template {
             case .blank:
@@ -24,7 +23,7 @@ public struct PaperBackgroundView: View {
                     var path = Path()
                     path.move(to: CGPoint(x: 0, y: y))
                     path.addLine(to: CGPoint(x: size.width, y: y))
-                    context.stroke(path, with: resolvedLineColor, lineWidth: 0.8)
+                    context.stroke(path, with: lineShading, lineWidth: 0.8)
                     y += spacing
                 }
 
@@ -36,7 +35,7 @@ public struct PaperBackgroundView: View {
                     var path = Path()
                     path.move(to: CGPoint(x: 0, y: y))
                     path.addLine(to: CGPoint(x: size.width, y: y))
-                    context.stroke(path, with: resolvedLineColor, lineWidth: 0.6)
+                    context.stroke(path, with: lineShading, lineWidth: 0.6)
                     y += spacing
                 }
                 // Vertical lines
@@ -45,7 +44,7 @@ public struct PaperBackgroundView: View {
                     var path = Path()
                     path.move(to: CGPoint(x: x, y: 0))
                     path.addLine(to: CGPoint(x: x, y: size.height))
-                    context.stroke(path, with: resolvedLineColor, lineWidth: 0.6)
+                    context.stroke(path, with: lineShading, lineWidth: 0.6)
                     x += spacing
                 }
 
@@ -56,7 +55,7 @@ public struct PaperBackgroundView: View {
                     var x = spacing
                     while x < size.width {
                         let dotRect = CGRect(x: x - 1, y: y - 1, width: 2, height: 2)
-                        context.fill(Path(ellipseIn: dotRect), with: resolvedLineColor)
+                        context.fill(Path(ellipseIn: dotRect), with: lineShading)
                         x += spacing
                     }
                     y += spacing

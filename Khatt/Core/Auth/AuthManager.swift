@@ -116,8 +116,8 @@ public final class AuthManager {
                 errorMessage = "Sign in request was not handled."
             case .unknown:
                 errorMessage = "An unexpected error occurred during sign in."
-            @unknown default:
-                errorMessage = "Sign in with Apple encountered an unknown error."
+            default:
+                errorMessage = "Sign in with Apple encountered an error (\(authError.code.rawValue))."
             }
         } else {
             errorMessage = error.localizedDescription

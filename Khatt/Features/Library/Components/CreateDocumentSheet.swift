@@ -1,5 +1,5 @@
 import SwiftUI
-import SwiftData
+@preconcurrency import SwiftData
 
 public struct CreateDocumentSheet: View {
     @Environment(\.dismiss) private var dismiss

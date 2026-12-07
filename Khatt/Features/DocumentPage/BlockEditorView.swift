@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 public struct BlockEditorView: View {
     @Environment(\.modelContext) private var modelContext
@@ -266,4 +267,19 @@ public struct BlockEditorView: View {
         document.searchIndexText = editorState.serialize()
         try? modelContext.save()
     }
+}
+
+/// Native UIActivityViewController wrapper for iOS export.
+public struct ShareSheet: UIViewControllerRepresentable {
+    public let activityItems: [Any]
+
+    public init(activityItems: [Any]) {
+        self.activityItems = activityItems
+    }
+
+    public func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
+    }
+
+    public func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }

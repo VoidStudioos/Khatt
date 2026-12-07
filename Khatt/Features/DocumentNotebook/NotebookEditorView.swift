@@ -196,7 +196,6 @@ public struct NotebookEditorView: View {
             ScrollView {
                 LazyVStack(spacing: 14) {
                     ForEach(notebookState.pages.indices, id: \.self) { index in
-                        let page = notebookState.pages[index]
                         let isSelected = notebookState.currentPageIndex == index
 
                         VStack(spacing: 4) {

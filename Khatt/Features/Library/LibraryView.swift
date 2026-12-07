@@ -1,5 +1,5 @@
 import SwiftUI
-import SwiftData
+@preconcurrency import SwiftData
 
 /// Navigation filter categories for the Library sidebar / top filter.
 public enum LibrarySidebarFilter: Hashable {
