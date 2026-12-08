@@ -60,6 +60,18 @@
 		1051 /* NotebookEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2052 /* NotebookEditorView.swift */; };
 		1052 /* NotebookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2053 /* NotebookTests.swift */; };
 		1053 /* HandwritingPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2054 /* HandwritingPerformanceTests.swift */; };
+		1054 /* CanvasNodeType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2055 /* CanvasNodeType.swift */; };
+		1055 /* CanvasNodeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2056 /* CanvasNodeModel.swift */; };
+		1056 /* CanvasConnectorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2057 /* CanvasConnectorModel.swift */; };
+		1057 /* SpatialGridIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2058 /* SpatialGridIndex.swift */; };
+		1058 /* BoardDocumentState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2059 /* BoardDocumentState.swift */; };
+		1059 /* CanvasNodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2060 /* CanvasNodeView.swift */; };
+		1060 /* BoardMiniMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2061 /* BoardMiniMapView.swift */; };
+		1061 /* BoardToolPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2062 /* BoardToolPalette.swift */; };
+		1062 /* BoardCanvasSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2063 /* BoardCanvasSurface.swift */; };
+		1063 /* BoardEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2064 /* BoardEditorView.swift */; };
+		1064 /* CanvasBoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2065 /* CanvasBoardTests.swift */; };
+		1065 /* CanvasPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2066 /* CanvasPerformanceTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -127,6 +139,18 @@
 		2052 /* NotebookEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookEditorView.swift; sourceTree = "<group>"; };
 		2053 /* NotebookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookTests.swift; sourceTree = "<group>"; };
 		2054 /* HandwritingPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandwritingPerformanceTests.swift; sourceTree = "<group>"; };
+		2055 /* CanvasNodeType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasNodeType.swift; sourceTree = "<group>"; };
+		2056 /* CanvasNodeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasNodeModel.swift; sourceTree = "<group>"; };
+		2057 /* CanvasConnectorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasConnectorModel.swift; sourceTree = "<group>"; };
+		2058 /* SpatialGridIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpatialGridIndex.swift; sourceTree = "<group>"; };
+		2059 /* BoardDocumentState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardDocumentState.swift; sourceTree = "<group>"; };
+		2060 /* CanvasNodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasNodeView.swift; sourceTree = "<group>"; };
+		2061 /* BoardMiniMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardMiniMapView.swift; sourceTree = "<group>"; };
+		2062 /* BoardToolPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardToolPalette.swift; sourceTree = "<group>"; };
+		2063 /* BoardCanvasSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardCanvasSurface.swift; sourceTree = "<group>"; };
+		2064 /* BoardEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardEditorView.swift; sourceTree = "<group>"; };
+		2065 /* CanvasBoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasBoardTests.swift; sourceTree = "<group>"; };
+		2066 /* CanvasPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasPerformanceTests.swift; sourceTree = "<group>"; };
 		2098 /* KhattTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KhattTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2099 /* Khatt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Khatt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -250,6 +274,7 @@
 			children = (
 				7010 /* BlockEditor */,
 				7016 /* NotebookEngine */,
+				7021 /* CanvasEngine */,
 			);
 			path = Engine;
 			sourceTree = "<group>";
@@ -338,6 +363,38 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		7021 /* CanvasEngine */ = {
+			isa = PBXGroup;
+			children = (
+				7022 /* Models */,
+				7023 /* Views */,
+			);
+			path = CanvasEngine;
+			sourceTree = "<group>";
+		};
+		7022 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2055 /* CanvasNodeType.swift */,
+				2056 /* CanvasNodeModel.swift */,
+				2057 /* CanvasConnectorModel.swift */,
+				2058 /* SpatialGridIndex.swift */,
+				2059 /* BoardDocumentState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		7023 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2060 /* CanvasNodeView.swift */,
+				2061 /* BoardMiniMapView.swift */,
+				2062 /* BoardToolPalette.swift */,
+				2063 /* BoardCanvasSurface.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		6004 /* Features */ = {
 			isa = PBXGroup;
 			children = (
@@ -346,6 +403,7 @@
 				7008 /* Library */,
 				7014 /* DocumentPage */,
 				7020 /* DocumentNotebook */,
+				7024 /* DocumentBoard */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -401,6 +459,14 @@
 			path = DocumentNotebook;
 			sourceTree = "<group>";
 		};
+		7024 /* DocumentBoard */ = {
+			isa = PBXGroup;
+			children = (
+				2064 /* BoardEditorView.swift */,
+			);
+			path = DocumentBoard;
+			sourceTree = "<group>";
+		};
 		6005 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -422,6 +488,8 @@
 				2042 /* BlockEditorPerformanceTests.swift */,
 				2053 /* NotebookTests.swift */,
 				2054 /* HandwritingPerformanceTests.swift */,
+				2065 /* CanvasBoardTests.swift */,
+				2066 /* CanvasPerformanceTests.swift */,
 			);
 			path = KhattTests;
 			sourceTree = "<group>";
@@ -577,6 +645,16 @@
 				1049 /* NotebookToolPalette.swift in Sources */,
 				1050 /* PDFNotebookView.swift in Sources */,
 				1051 /* NotebookEditorView.swift in Sources */,
+				1054 /* CanvasNodeType.swift in Sources */,
+				1055 /* CanvasNodeModel.swift in Sources */,
+				1056 /* CanvasConnectorModel.swift in Sources */,
+				1057 /* SpatialGridIndex.swift in Sources */,
+				1058 /* BoardDocumentState.swift in Sources */,
+				1059 /* CanvasNodeView.swift in Sources */,
+				1060 /* BoardMiniMapView.swift in Sources */,
+				1061 /* BoardToolPalette.swift in Sources */,
+				1062 /* BoardCanvasSurface.swift in Sources */,
+				1063 /* BoardEditorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -594,6 +672,8 @@
 				1041 /* BlockEditorPerformanceTests.swift in Sources */,
 				1052 /* NotebookTests.swift in Sources */,
 				1053 /* HandwritingPerformanceTests.swift in Sources */,
+				1064 /* CanvasBoardTests.swift in Sources */,
+				1065 /* CanvasPerformanceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

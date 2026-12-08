@@ -255,19 +255,7 @@ public struct LibraryView: View {
         case .notebook:
             NotebookEditorView(document: doc)
         case .board:
-            VStack(spacing: 14) {
-                Image(systemName: doc.type.iconName)
-                    .font(.system(size: 64))
-                    .foregroundStyle(doc.type.systemColor)
-
-                Text(doc.title)
-                    .font(.title2.bold())
-
-                Text("\(doc.type.localizedTitle) Editor will activate in Milestone 5")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-            .padding(32)
+            BoardEditorView(document: doc)
         }
     }
 

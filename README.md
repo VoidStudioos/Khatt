@@ -34,10 +34,10 @@
 ## ✦ Milestone Roadmap
 
 - [x] **Milestone 1**: Project Skeleton, Auth & App Store Foundations (Sign in with Apple, Guest Mode, Typography Engine, Privacy Manifest).
-- [ ] **Milestone 2**: SwiftData Schema & Unified Library (Hierarchical folders, multi-type document store, lazy pagination).
-- [ ] **Milestone 3**: Block Editor Engine (8 core block types, slash command menu, stable-identity diffing).
-- [ ] **Milestone 4**: PencilKit Notebook & PDF Annotation Engine (120Hz canvas, templates, background OCR).
-- [ ] **Milestone 5**: Freeform-Style Infinite Canvas Board (Spatial hash culling, connectors, sticky notes).
+- [x] **Milestone 2**: SwiftData Schema & Unified Library (Hierarchical folders, multi-type document store, lazy pagination).
+- [x] **Milestone 3**: Block Editor Engine (8 core block types, slash command menu, stable-identity diffing).
+- [x] **Milestone 4**: PencilKit Notebook & PDF Annotation Engine (120Hz canvas, templates, background OCR).
+- [x] **Milestone 5**: Freeform-Style Infinite Canvas Board (Spatial hash culling, connectors, sticky notes).
 - [ ] **Milestone 6**: Global Search, Export & Hybrid CloudKit Sync (PDF/Markdown/PNG export, private database sync).
 - [ ] **Milestone 7**: App Store Release Package (Assets, localized screenshots, compliance audit & pre-submission check).
 
