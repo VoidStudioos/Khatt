@@ -17,7 +17,7 @@ final class HandwritingPerformanceTests: XCTestCase {
 
         let encoder = JSONEncoder()
         // Warm up Codable metadata cache once before timing
-        _ = try? encoder.encode(pages.prefix(1))
+        _ = try? encoder.encode(Array(pages.prefix(1)))
 
         let start = CFAbsoluteTimeGetCurrent()
         let data = try? encoder.encode(pages)
