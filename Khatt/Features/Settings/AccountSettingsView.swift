@@ -1,8 +1,11 @@
 import SwiftUI
+import SwiftData
 
 public struct AccountSettingsView: View {
+    @Environment(\.modelContext) private var modelContext
     @Bindable var authManager: AuthManager = .shared
     @Bindable var typography: TypographyManager = .shared
+    @Bindable var syncManager: CloudSyncManager = .shared
 
     @State private var showDeleteConfirmation = false
     @State private var showSignOutConfirmation = false
@@ -24,12 +27,24 @@ public struct AccountSettingsView: View {
                                 .font(typography.dynamicFont(for: .headline))
                                 .foregroundStyle(Color.primary)
 
-                            Text(authManager.state.isGuest ? "Local storage only (No cloud sync)" : "iCloud sync enabled")
+                            Text(authManager.state.isGuest ? "Local storage only (No cloud sync)" : "iCloud Status: \(syncManager.status.displayLabel)")
                                 .font(typography.dynamicFont(for: .subheadline))
                                 .foregroundStyle(Color.secondary)
                         }
                     }
                     .padding(.vertical, 6)
+
+                    if authManager.state.isAuthenticated {
+                        Button {
+                            Task {
+                                await syncManager.syncIfEligible(authState: authManager.state, modelContext: modelContext)
+                            }
+                        } label: {
+                            Label("Sync Now", systemImage: "arrow.triangle.2.circlepath")
+                                .font(typography.dynamicFont(for: .body))
+                        }
+                        .disabled(syncManager.status == .syncing)
+                    }
 
                     if authManager.state.isGuest {
                         Button {

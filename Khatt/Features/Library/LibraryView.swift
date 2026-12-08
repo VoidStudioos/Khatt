@@ -45,7 +45,10 @@ public struct LibraryView: View {
     @State private var selectedFilter: LibrarySidebarFilter? = .all
     @State private var selectedTypeFilter: DocumentType? = nil
     @State private var searchText: String = ""
+    @State private var ftsMatchedDocumentIDs: Set<UUID> = []
+    @State private var ftsSnippetsByID: [UUID: SearchResultItem] = [:]
     @State private var selectedDocument: Document?
+    @Bindable private var syncManager: CloudSyncManager = .shared
 
     @State private var isShowingCreateDocSheet = false
     @State private var isShowingCreateFolderSheet = false
@@ -80,6 +83,17 @@ public struct LibraryView: View {
         }
         .sheet(isPresented: $isShowingSettings) {
             AccountSettingsView()
+        }
+        .task(id: searchText) {
+            let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.isEmpty {
+                ftsMatchedDocumentIDs = []
+                ftsSnippetsByID = [:]
+            } else {
+                let hits = await SearchIndexEngine.shared.search(query: trimmed)
+                ftsMatchedDocumentIDs = Set(hits.map(\.id))
+                ftsSnippetsByID = Dictionary(uniqueKeysWithValues: hits.map { ($0.id, $0) })
+            }
         }
     }
 
@@ -132,6 +146,11 @@ public struct LibraryView: View {
                 } label: {
                     Image(systemName: "gearshape")
                 }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Text(syncManager.status.displayLabel)
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
             }
         }
     }
@@ -364,13 +383,14 @@ public struct LibraryView: View {
                 guard doc.type == type else { return false }
             }
 
-            // Filter by search query
+            // Filter by search query (SQLite FTS5 index + instant fallback)
             if !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 let query = searchText.lowercased()
+                let ftsMatch = ftsMatchedDocumentIDs.contains(doc.id)
                 let titleMatch = doc.title.lowercased().contains(query)
                 let tagMatch = doc.tags.contains { $0.lowercased().contains(query) }
                 let searchIndexMatch = doc.searchIndexText.lowercased().contains(query)
-                guard titleMatch || tagMatch || searchIndexMatch else { return false }
+                guard ftsMatch || titleMatch || tagMatch || searchIndexMatch else { return false }
             }
 
             return true
@@ -381,8 +401,12 @@ public struct LibraryView: View {
         if selectedDocument?.id == document.id {
             selectedDocument = nil
         }
+        let deletedID = document.id
         modelContext.delete(document)
         try? modelContext.save()
+        Task {
+            await SearchIndexEngine.shared.removeDocument(id: deletedID)
+        }
     }
 
     private func deleteFolder(_ folder: Folder) {

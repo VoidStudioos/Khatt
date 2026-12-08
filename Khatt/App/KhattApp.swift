@@ -5,6 +5,7 @@ import SwiftData
 struct KhattApp: App {
     @State private var authManager = AuthManager.shared
     @State private var typography = TypographyManager.shared
+    @State private var syncManager = CloudSyncManager.shared
 
     // Initialize SwiftData container using SQLite store with schema [Folder, Document]
     let modelContainer: ModelContainer
@@ -23,10 +24,23 @@ struct KhattApp: App {
             ContentView()
                 .environment(authManager)
                 .environment(typography)
+                .environment(syncManager)
                 .modelContainer(modelContainer)
                 .task {
-                    // Deferred non-blocking background initialization
-                    // Runs after the first UI frame has painted
+                    // Deferred non-blocking post-first-frame initialization (<1s cold launch)
+                    let context = modelContainer.mainContext
+                    let docs = (try? context.fetch(FetchDescriptor<Document>())) ?? []
+                    let payloads = docs.map { doc in
+                        SearchableDocumentPayload(
+                            id: doc.id,
+                            title: doc.title,
+                            documentType: doc.type,
+                            rawSerializedContent: doc.searchIndexText,
+                            tags: doc.tags
+                        )
+                    }
+                    await SearchIndexEngine.shared.indexBatch(payloads)
+                    await syncManager.syncIfEligible(authState: authManager.state, modelContext: context)
                 }
         }
     }
@@ -62,6 +76,8 @@ struct ContentView: View {
                 try? modelContext.delete(model: Folder.self)
                 try? modelContext.save()
                 await AssetStoreManager.shared.purgeAllAssets()
+                await SearchIndexEngine.shared.purgeAll()
+                await CloudSyncManager.shared.purgeCloudData()
             }
         }
     }

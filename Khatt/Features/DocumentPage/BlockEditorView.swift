@@ -8,10 +8,10 @@ public struct BlockEditorView: View {
     @Environment(\.undoManager) private var undoManager
 
     @Bindable var document: Document
+    @Bindable private var syncManager: CloudSyncManager = .shared
     @State private var editorState: BlockEditorState
 
-    @State private var isShowingShareSheet = false
-    @State private var exportedText = ""
+    @State private var exportPayload: ExportSharePayload?
     @State private var saveDebounceTask: Task<Void, Never>? = nil
 
     public init(document: Document) {
@@ -99,8 +99,8 @@ public struct BlockEditorView: View {
                 .padding(.bottom, 24)
         }
         .navigationBarBackButtonHidden(true)
-        .sheet(isPresented: $isShowingShareSheet) {
-            ShareSheet(activityItems: [exportedText])
+        .sheet(item: $exportPayload) { payload in
+            ShareSheet(activityItems: payload.items)
         }
         .onChange(of: editorState.blocks) { _, _ in
             // 500ms Debounced save prevents main-thread JSON serialization hitches on keystrokes
@@ -144,7 +144,7 @@ public struct BlockEditorView: View {
             Spacer()
 
             HStack(spacing: 12) {
-                Text("Synced")
+                Text(syncManager.status.displayLabel)
                     .font(.system(size: 14))
                     .foregroundStyle(.secondary)
 
@@ -173,11 +173,31 @@ public struct BlockEditorView: View {
                 .disabled(undoManager?.canRedo != true)
 
                 Menu {
-                    Button {
-                        exportedText = editorState.exportMarkdown()
-                        isShowingShareSheet = true
-                    } label: {
-                        Label("Export Markdown", systemImage: "arrow.up.doc")
+                    Menu("Export") {
+                        Button {
+                            let md = DocumentExportService.exportMarkdown(title: editorState.title, blocks: editorState.blocks)
+                            exportPayload = ExportSharePayload(items: [md])
+                        } label: {
+                            Label("Markdown (.md)", systemImage: "doc.plaintext")
+                        }
+
+                        Button {
+                            let pdfData = DocumentExportService.exportPagePDF(title: editorState.title, blocks: editorState.blocks)
+                            if let url = DocumentExportService.writeTempFile(data: pdfData, filename: "\(sanitizedFilename).pdf") {
+                                exportPayload = ExportSharePayload(items: [url])
+                            }
+                        } label: {
+                            Label("PDF Document (.pdf)", systemImage: "doc.richtext")
+                        }
+
+                        Button {
+                            if let pngData = DocumentExportService.exportPagePNG(title: editorState.title, blocks: editorState.blocks),
+                               let url = DocumentExportService.writeTempFile(data: pngData, filename: "\(sanitizedFilename).png") {
+                                exportPayload = ExportSharePayload(items: [url])
+                            }
+                        } label: {
+                            Label("PNG Image (.png)", systemImage: "photo")
+                        }
                     }
 
                     Button {
@@ -262,11 +282,33 @@ public struct BlockEditorView: View {
         )
     }
 
+    private var sanitizedFilename: String {
+        let cleaned = editorState.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return cleaned.isEmpty ? "KhattPage" : cleaned.replacingOccurrences(of: "/", with: "-")
+    }
+
     private func saveDocument() {
         document.updatedAt = .now
-        document.searchIndexText = editorState.serialize()
+        let serialized = editorState.serialize()
+        document.searchIndexText = serialized
         try? modelContext.save()
+
+        let payload = SearchableDocumentPayload(
+            id: document.id,
+            title: document.title,
+            documentType: .page,
+            rawSerializedContent: serialized,
+            tags: document.tags
+        )
+        Task {
+            await SearchIndexEngine.shared.indexDocument(payload)
+        }
     }
+}
+
+public struct ExportSharePayload: Identifiable {
+    public let id = UUID()
+    public let items: [Any]
 }
 
 /// Native UIActivityViewController wrapper for iOS export.

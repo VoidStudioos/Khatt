@@ -17,8 +17,7 @@ public struct NotebookEditorView: View {
     @State private var selectedColor: KhattTheme.PenColor = .inkBlue
     @State private var isShowingPagesDrawer = true
     @State private var isImportingPDF = false
-    @State private var isExportingPDF = false
-    @State private var exportedPDFURL: URL?
+    @State private var exportPayload: ExportSharePayload?
     @State private var ocrDebounceTask: Task<Void, Never>? = nil
 
     public init(document: Document) {
@@ -71,6 +70,9 @@ public struct NotebookEditorView: View {
             .padding(.bottom, 24)
         }
         .navigationBarBackButtonHidden(true)
+        .sheet(item: $exportPayload) { payload in
+            ShareSheet(activityItems: payload.items)
+        }
         .fileImporter(
             isPresented: $isImportingPDF,
             allowedContentTypes: [.pdf],
@@ -151,6 +153,45 @@ public struct NotebookEditorView: View {
                             } label: {
                                 Label(template.localizedTitle, systemImage: template.iconName)
                             }
+                        }
+                    }
+
+                    Menu("Export") {
+                        Button {
+                            let pagesSnapshot = notebookState.pages
+                            let pdfID = notebookState.pdfAssetID
+                            let docTitle = document.title
+                            Task {
+                                let pdfData = await DocumentExportService.exportNotebookPDF(
+                                    title: docTitle,
+                                    pages: pagesSnapshot,
+                                    pdfAssetID: pdfID
+                                )
+                                if let url = DocumentExportService.writeTempFile(data: pdfData, filename: "\(sanitizedFilename).pdf") {
+                                    exportPayload = ExportSharePayload(items: [url])
+                                }
+                            }
+                        } label: {
+                            Label("PDF Document (.pdf)", systemImage: "doc.richtext")
+                        }
+
+                        Button {
+                            let currentPage = notebookState.currentPage
+                            Task {
+                                if let pngData = await DocumentExportService.exportNotebookPagePNG(page: currentPage),
+                                   let url = DocumentExportService.writeTempFile(data: pngData, filename: "\(sanitizedFilename)_p\(currentPage.pageIndex + 1).png") {
+                                    exportPayload = ExportSharePayload(items: [url])
+                                }
+                            }
+                        } label: {
+                            Label("Current Page PNG (.png)", systemImage: "photo")
+                        }
+
+                        Button {
+                            let md = DocumentExportService.exportNotebookMarkdown(title: document.title, pages: notebookState.pages)
+                            exportPayload = ExportSharePayload(items: [md])
+                        } label: {
+                            Label("Handwriting OCR Markdown (.md)", systemImage: "doc.plaintext")
                         }
                     }
 
@@ -316,9 +357,26 @@ public struct NotebookEditorView: View {
         }
     }
 
+    private var sanitizedFilename: String {
+        let cleaned = document.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return cleaned.isEmpty ? "KhattNotebook" : cleaned.replacingOccurrences(of: "/", with: "-")
+    }
+
     private func saveState() {
         document.updatedAt = .now
-        document.searchIndexText = notebookState.serialize()
+        let serialized = notebookState.serialize()
+        document.searchIndexText = serialized
         try? modelContext.save()
+
+        let payload = SearchableDocumentPayload(
+            id: document.id,
+            title: document.title,
+            documentType: .notebook,
+            rawSerializedContent: serialized,
+            tags: document.tags
+        )
+        Task {
+            await SearchIndexEngine.shared.indexDocument(payload)
+        }
     }
 }

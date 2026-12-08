@@ -10,6 +10,7 @@ public struct BoardEditorView: View {
     @State private var boardState: BoardDocumentState
     @State private var viewportSize: CGSize = CGSize(width: 1024, height: 768)
     @State private var isFocusMode = false
+    @State private var exportPayload: ExportSharePayload?
     @State private var saveDebounceTask: Task<Void, Never>? = nil
 
     public init(document: Document) {
@@ -79,6 +80,9 @@ public struct BoardEditorView: View {
             }
         }
         .navigationBarBackButtonHidden(true)
+        .sheet(item: $exportPayload) { payload in
+            ShareSheet(activityItems: payload.items)
+        }
         .onChange(of: boardState.nodes) { _, _ in
             scheduleDebouncedSave()
         }
@@ -143,6 +147,49 @@ public struct BoardEditorView: View {
                         .overlay(Circle().stroke(Color.khattDivider, lineWidth: 1))
                 }
                 .accessibilityLabel("Focus mode")
+
+                Menu {
+                    Button {
+                        let pdfData = DocumentExportService.exportBoardPDF(
+                            title: document.title,
+                            nodes: boardState.nodes,
+                            connectors: boardState.connectors
+                        )
+                        if let url = DocumentExportService.writeTempFile(data: pdfData, filename: "\(sanitizedFilename).pdf") {
+                            exportPayload = ExportSharePayload(items: [url])
+                        }
+                    } label: {
+                        Label("Export PDF (.pdf)", systemImage: "doc.richtext")
+                    }
+
+                    Button {
+                        if let pngData = DocumentExportService.exportBoardPNG(
+                            nodes: boardState.nodes,
+                            connectors: boardState.connectors
+                        ),
+                           let url = DocumentExportService.writeTempFile(data: pngData, filename: "\(sanitizedFilename).png") {
+                            exportPayload = ExportSharePayload(items: [url])
+                        }
+                    } label: {
+                        Label("Export PNG (.png)", systemImage: "photo")
+                    }
+
+                    Button {
+                        let md = DocumentExportService.exportBoardMarkdown(title: document.title, nodes: boardState.nodes)
+                        exportPayload = ExportSharePayload(items: [md])
+                    } label: {
+                        Label("Export Markdown (.md)", systemImage: "doc.plaintext")
+                    }
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Color.khattTextSecondary)
+                        .padding(8)
+                        .background(Color.khattElevated)
+                        .clipShape(Circle())
+                        .overlay(Circle().stroke(Color.khattDivider, lineWidth: 1))
+                }
+                .accessibilityLabel("Export board")
             }
 
             Spacer()
@@ -179,9 +226,26 @@ public struct BoardEditorView: View {
         }
     }
 
+    private var sanitizedFilename: String {
+        let cleaned = document.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return cleaned.isEmpty ? "KhattBoard" : cleaned.replacingOccurrences(of: "/", with: "-")
+    }
+
     private func saveBoard() {
         document.updatedAt = .now
-        document.searchIndexText = boardState.serialize()
+        let serialized = boardState.serialize()
+        document.searchIndexText = serialized
         try? modelContext.save()
+
+        let payload = SearchableDocumentPayload(
+            id: document.id,
+            title: document.title,
+            documentType: .board,
+            rawSerializedContent: serialized,
+            tags: document.tags
+        )
+        Task {
+            await SearchIndexEngine.shared.indexDocument(payload)
+        }
     }
 }
