@@ -1,3 +1,4 @@
+@preconcurrency import Foundation
 import SwiftUI
 @preconcurrency import SwiftData
 
@@ -37,7 +38,7 @@ public struct LibraryView: View {
     @Query(filter: #Predicate<Folder> { $0.parent == nil }, sort: \Folder.name)
     private var rootFolders: [Folder]
 
-    @State private var selectedFilter: LibrarySidebarFilter = .all
+    @State private var selectedFilter: LibrarySidebarFilter? = .all
     @State private var selectedTypeFilter: DocumentType? = nil
     @State private var searchText: String = ""
     @State private var selectedDocument: Document?
@@ -185,7 +186,7 @@ public struct LibraryView: View {
                 .background(Color(uiColor: .systemGroupedBackground))
             }
         }
-        .navigationTitle(selectedFilter.title)
+        .navigationTitle((selectedFilter ?? .all).title)
         .searchable(text: $searchText, prompt: "Search titles & notes")
         .toolbar {
             if horizontalSizeClass == .compact {
@@ -346,7 +347,7 @@ public struct LibraryView: View {
     }
 
     private var currentFolderFilter: Folder? {
-        if case .folder(let folder) = selectedFilter {
+        if case .folder(let folder) = (selectedFilter ?? .all) {
             return folder
         }
         return nil
@@ -355,7 +356,7 @@ public struct LibraryView: View {
     private var filteredDocuments: [Document] {
         allDocuments.filter { doc in
             // Filter by sidebar category
-            switch selectedFilter {
+            switch selectedFilter ?? .all {
             case .all:
                 break
             case .recents:
