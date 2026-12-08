@@ -14,7 +14,8 @@ public enum DatabaseContainer {
         }
         let configuration = ModelConfiguration(
             schema: schema,
-            isStoredInMemoryOnly: inMemory
+            isStoredInMemoryOnly: inMemory,
+            cloudKitDatabase: .none
         )
         do {
             let container = try ModelContainer(for: schema, configurations: [configuration])
