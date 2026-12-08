@@ -1,5 +1,6 @@
+@preconcurrency import Foundation
 import XCTest
-import SwiftData
+@preconcurrency import SwiftData
 @testable import Khatt
 
 @MainActor

@@ -9,6 +9,9 @@ public enum DatabaseContainer {
     ])
 
     public static func create(inMemory: Bool = false) -> ModelContainer {
+        if !inMemory, let appSupportURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+            try? FileManager.default.createDirectory(at: appSupportURL, withIntermediateDirectories: true)
+        }
         let configuration = ModelConfiguration(
             schema: schema,
             isStoredInMemoryOnly: inMemory
