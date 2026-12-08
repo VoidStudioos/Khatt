@@ -32,11 +32,15 @@ public struct LibraryView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
-    @Query(sort: [SortDescriptor(\Document.lastOpenedAt, order: .reverse)])
+    @Query(sort: \Document.lastOpenedAt, order: .reverse)
     private var allDocuments: [Document]
 
-    @Query(filter: #Predicate<Folder> { $0.parent == nil }, sort: \Folder.name)
-    private var rootFolders: [Folder]
+    @Query(sort: \Folder.name)
+    private var allFolders: [Folder]
+
+    private var rootFolders: [Folder] {
+        allFolders.filter { $0.parent == nil }
+    }
 
     @State private var selectedFilter: LibrarySidebarFilter? = .all
     @State private var selectedTypeFilter: DocumentType? = nil

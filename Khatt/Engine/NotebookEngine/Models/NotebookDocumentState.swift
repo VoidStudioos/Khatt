@@ -22,12 +22,11 @@ public final class NotebookDocumentState {
     ) {
         self.documentID = documentID
         self.title = title
-        if pages.isEmpty {
-            self.pages = [NotebookPageModel(pageIndex: 0, template: .lined)]
-        } else {
-            self.pages = pages
-        }
-        self.currentPageIndex = min(currentPageIndex, max(0, self.pages.count - 1))
+        let resolvedPages = pages.isEmpty
+            ? [NotebookPageModel(pageIndex: 0, template: .lined)]
+            : pages
+        self.pages = resolvedPages
+        self.currentPageIndex = min(max(0, currentPageIndex), max(0, resolvedPages.count - 1))
         self.isPDFBacked = isPDFBacked
         self.pdfAssetID = pdfAssetID
     }
