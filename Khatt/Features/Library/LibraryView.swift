@@ -206,6 +206,7 @@ public struct LibraryView: View {
                     }
                     .padding(16)
                 }
+                .accessibilityIdentifier("khatt_library_scroll")
                 .background(Color(uiColor: .systemGroupedBackground))
             }
         }

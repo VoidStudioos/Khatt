@@ -100,6 +100,7 @@ public struct AuthView: View {
                                     .stroke(Color.secondary.opacity(0.2), lineWidth: 1)
                             )
                         }
+                        .accessibilityIdentifier("khatt_continue_guest_button")
                         .accessibilityHint("Use all note-taking features locally on this device without creating an account.")
 
                         // Privacy & App Review Notice

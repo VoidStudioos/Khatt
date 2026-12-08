@@ -99,38 +99,16 @@ public struct SearchableDocumentPayload: Sendable {
     }
 }
 
-/// High-speed local SQLite FTS5 full-text search engine (<100ms query budget across 1,000+ documents).
-public actor SearchIndexEngine {
-    public static let shared = SearchIndexEngine()
+/// Sendable wrapper owning the SQLite3 C handle so `deinit` closes cleanly without actor-isolation warnings.
+private final class SQLiteHandle: @unchecked Sendable {
+    var pointer: OpaquePointer?
 
-    private var db: OpaquePointer?
-    private let databaseURL: URL
-    private let sqliteTransient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
-
-    public init(databaseURL: URL? = nil) {
-        if let databaseURL {
-            self.databaseURL = databaseURL
-        } else {
-            let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-            let dir = appSupport.appendingPathComponent("Khatt", isDirectory: true)
-            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-            self.databaseURL = dir.appendingPathComponent("khatt_fts5.sqlite")
-        }
-        Self.openAndSetup(url: self.databaseURL, db: &self.db)
-    }
-
-    deinit {
-        if let db {
-            sqlite3_close(db)
-        }
-    }
-
-    private static func openAndSetup(url: URL, db: inout OpaquePointer?) {
+    init(url: URL) {
         let dir = url.deletingLastPathComponent()
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
 
         let flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX
-        guard sqlite3_open_v2(url.path, &db, flags, nil) == SQLITE_OK, let handle = db else {
+        guard sqlite3_open_v2(url.path, &pointer, flags, nil) == SQLITE_OK, let handle = pointer else {
             return
         }
 
@@ -146,6 +124,34 @@ public actor SearchIndexEngine {
         );
         """
         sqlite3_exec(handle, createTableSQL, nil, nil, nil)
+    }
+
+    deinit {
+        if let pointer {
+            sqlite3_close(pointer)
+        }
+    }
+}
+
+/// High-speed local SQLite FTS5 full-text search engine (<100ms query budget across 1,000+ documents).
+public actor SearchIndexEngine {
+    public static let shared = SearchIndexEngine()
+
+    private let handle: SQLiteHandle
+    private var db: OpaquePointer? { handle.pointer }
+    private let databaseURL: URL
+    private let sqliteTransient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+
+    public init(databaseURL: URL? = nil) {
+        if let databaseURL {
+            self.databaseURL = databaseURL
+        } else {
+            let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+            let dir = appSupport.appendingPathComponent("Khatt", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            self.databaseURL = dir.appendingPathComponent("khatt_fts5.sqlite")
+        }
+        self.handle = SQLiteHandle(url: self.databaseURL)
     }
 
     /// Upserts a document's text and handwriting OCR into the FTS5 index.

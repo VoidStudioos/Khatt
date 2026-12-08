@@ -38,6 +38,16 @@
                ReferencedContainer = "container:Khatt.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "4003"
+               BuildableName = "KhattUITests.xctest"
+               BlueprintName = "KhattUITests"
+               ReferencedContainer = "container:Khatt.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

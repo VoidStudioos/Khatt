@@ -18,4 +18,16 @@ final class PerformanceMetricTests: XCTestCase {
         // Milestone budget: Core launch state initialization must execute in under 50ms on device
         XCTAssertLessThan(elapsed, 0.05, "Cold launch credential restoration exceeded performance budget (\(elapsed)s)")
     }
+
+    func testColdLaunchXCTClockAndMemoryMetrics() {
+        let dummyKeychain = KeychainManager(service: "com.khatt.tests.metrics")
+        let suite = "com.khatt.tests.metrics.\(UUID().uuidString)"
+        let dummyDefaults = UserDefaults(suiteName: suite)!
+        defer { dummyDefaults.removePersistentDomain(forName: suite) }
+
+        measure(metrics: [XCTClockMetric(), XCTMemoryMetric()]) {
+            let manager = AuthManager(keychain: dummyKeychain, userDefaults: dummyDefaults)
+            manager.initialize()
+        }
+    }
 }
