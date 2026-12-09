@@ -39,7 +39,9 @@
 - [x] **Milestone 4**: PencilKit Notebook & PDF Annotation Engine (120Hz canvas, templates, background OCR).
 - [x] **Milestone 5**: Freeform-Style Infinite Canvas Board (Spatial hash culling, connectors, sticky notes).
 - [x] **Milestone 6**: Global Search, Export & Hybrid CloudKit Sync (PDF/Markdown/PNG export, private database sync).
-- [ ] **Milestone 7**: App Store Release Package (Assets, localized screenshots, compliance audit & pre-submission check).
+- [x] **Milestone 7**: App Store Release Package (Assets, localized screenshots, compliance audit & pre-submission check).
+
+See [ReleasePackage/](ReleasePackage/) for Signing, App Store Listing, Screenshot Plan, App Review Notes, and Pre-Submission Audit, plus [docs/](docs/) for the Privacy Policy and Support pages.
 
 ---
 
