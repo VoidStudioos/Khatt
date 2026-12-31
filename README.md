@@ -1,52 +1,52 @@
 # Khatt (خط)
 
-> **A native iOS & iPadOS workspace combining block-based notes, Apple Pencil notebooks, and infinite canvas boards.**
+A native iOS and iPadOS workspace combining block-based notes, Apple Pencil notebooks, and infinite canvas boards.
 
-[![Swift](https://img.shields.io/badge/Swift-6.0-orange.svg)](https://swift.org)
-[![Platform](https://img.shields.io/badge/Platform-iOS%2017%2B%20%7C%20iPadOS%2017%2B-blue.svg)](https://apple.com)
-[![License](https://img.shields.io/badge/License-Proprietary-red.svg)](#)
+## Overview
 
----
+Khatt unifies structured writing, freehand sketching/PDF annotation, and spatial brainstorming in a single native SwiftUI application so users do not have to switch between separate note, notebook, and whiteboard apps.
 
-## ✦ Overview
+## Implemented Features
 
-**Khatt (خط)** is a unified personal knowledge and creation environment built exclusively with Apple's native frameworks:
+- **Block-Based Pages**: Modular rich-text blocks (headings, body, to-dos, code, toggles, callouts, tables, inline links) with slash commands (`/`) and drag-and-drop reordering.
+- **Apple Pencil Notebooks**: 120Hz ProMotion `PencilKit` ink canvas, PDF import and annotation, paper templates (ruled, grid, dot, blank), and on-device handwriting OCR search via `Vision`.
+- **Infinite Canvas Boards**: 2D canvas with spatial bounding-box culling supporting sticky notes, shapes, connectors, images, and live ink.
+- **Persistence, Search & Sync**: `SwiftData` metadata store, local file storage, hybrid private CloudKit (`CKAsset`) sync, global search, and PDF/Markdown/PNG export.
+- **Localization & Compliance**: Native English and Persian localization with RTL layout mirroring, Sign in with Apple and Guest Mode, in-app account deletion, and `PrivacyInfo.xcprivacy`.
+- **Tests & Release Assets**: Unit tests (`KhattTests/`), UI tests (`KhattUITests/`), wireframes (`Wireframes/`), privacy/support docs (`docs/`), and App Store submission materials (`ReleasePackage/`).
 
-1. **Notion-Style Block Pages**: Modular rich-text blocks (headings, body, to-dos, code, toggles, callouts, tables, inline links) with slash commands (`/`) and drag-and-drop reordering.
-2. **GoodNotes-Style Notebooks**: 120Hz ProMotion Apple Pencil ink canvas, PDF import & annotation, paper templates (ruled, grid, dot, blank), and on-device handwriting OCR search via the Vision framework.
-3. **Freeform-Style Infinite Boards**: Boundless 2D canvas with spatial culling supporting sticky notes, shapes, connectors, images, and live ink.
+## Installation & Build
 
----
+### Downloading Packaged Releases
 
-## ✦ Core Technical Architecture
+Non-developers can download packaged source/release bundles from the [GitHub Releases](https://github.com/VoidStudioos/Khatt/releases) page.
 
-- **Language & Runtime**: Swift 6 (Strict Concurrency `complete`), SwiftUI, iOS & iPadOS 17+ Universal.
-- **Persistence & Sync**: SwiftData decoupled metadata engine + local file-store with on-demand CloudKit `CKAsset` synchronization.
-- **Ink & Vision Engine**: Low-latency `PencilKit` with background `Vision` handwriting tokenization into an indexed search catalog (<100ms query time).
-- **Infinite Viewport Engine**: 2D Spatial Bounding-Box Culler maintaining 60 FPS across 500+ canvas objects.
-- **App Store & Compliance Guards**:
-  - Full compliance with App Store Review Guidelines (5.1.1, 4.8, 5.1.1(v) in-app account deletion, 2.1 iPad Split View/Slide Over).
-  - Clean `PrivacyInfo.xcprivacy` declaring required-reason APIs (`UserDefaults`, `FileTimestamp`, `DiskSpace`) with zero user tracking.
-  - Native bilingual localization: English and Persian with dynamic RTL layout mirroring.
+### Building from Source
 
----
+Requirements:
+- Xcode 16.0 or later
+- iOS 17.0+ / iPadOS 17.0+
+- Swift 6.0
 
-## ✦ Milestone Roadmap
+Steps:
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/VoidStudioos/Khatt.git
+   cd Khatt
+   ```
+2. Open `Khatt.xcodeproj` in Xcode.
+3. Select your Apple Developer Team under Signing & Capabilities.
+4. Choose an iOS/iPadOS 17+ Simulator or connected device and press **Run** (`Cmd+R`).
 
-- [x] **Milestone 1**: Project Skeleton, Auth & App Store Foundations (Sign in with Apple, Guest Mode, Typography Engine, Privacy Manifest).
-- [x] **Milestone 2**: SwiftData Schema & Unified Library (Hierarchical folders, multi-type document store, lazy pagination).
-- [x] **Milestone 3**: Block Editor Engine (8 core block types, slash command menu, stable-identity diffing).
-- [x] **Milestone 4**: PencilKit Notebook & PDF Annotation Engine (120Hz canvas, templates, background OCR).
-- [x] **Milestone 5**: Freeform-Style Infinite Canvas Board (Spatial hash culling, connectors, sticky notes).
-- [x] **Milestone 6**: Global Search, Export & Hybrid CloudKit Sync (PDF/Markdown/PNG export, private database sync).
-- [x] **Milestone 7**: App Store Release Package (Assets, localized screenshots, compliance audit & pre-submission check).
+## Usage
 
-See [ReleasePackage/](ReleasePackage/) for Signing, App Store Listing, Screenshot Plan, App Review Notes, and Pre-Submission Audit, plus [docs/](docs/) for the Privacy Policy and Support pages.
+- Create folders and switch between Block Pages, Notebooks, and Infinite Boards from the unified library.
+- Type `/` inside a block page to insert structured blocks.
+- Import PDFs into a notebook to annotate with Apple Pencil and search handwritten text.
+- Use global search to find text across pages, OCR-indexed notebooks, and boards, or export documents to PDF, Markdown, or PNG.
 
----
+## Contributing
 
-## ✦ Requirements & Build
-
-- **Xcode**: 16.0 or later
-- **Target OS**: iOS 17.0+ / iPadOS 17.0+
-- **Signing**: Configured for automatic signing with your Apple Developer Team.
+1. Fork the repository and create a feature branch.
+2. Run the test suite in Xcode (`KhattTests` and `KhattUITests`) before opening a PR.
+3. Submit a pull request describing the change and how it was verified.
