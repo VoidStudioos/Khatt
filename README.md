@@ -1,5 +1,7 @@
 # Khatt (خط)
 
+[نسخه فارسی (Persian README)](README.fa.md)
+
 A native iOS and iPadOS workspace combining block-based notes, Apple Pencil notebooks, and infinite canvas boards.
 
 ## Overview
